@@ -1,6 +1,7 @@
 package bootstrap
 
 import (
+	dashboardRoutes "wemoove-data-api/api/internal/modules/dashboard/routes"
 	leadRoutes "wemoove-data-api/api/internal/modules/leads/routes"
 
 	"github.com/gin-gonic/gin"
@@ -16,4 +17,10 @@ func SetupRoutes(
 		api.Group("/leads"),
 		container.LeadContainer.LeadHandler,
 	)
+
+	dashboardRoutes.Register(
+		api.Group("/dashboard"),
+		container.DashboardContainer.DashboardHandler,
+	)
+
 }
